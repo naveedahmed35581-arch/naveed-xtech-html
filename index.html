@@ -80,6 +80,9 @@
   .count { font-size: 13px; color: #ffd700; margin-top: 6px; }
   .status { font-size: 14px; color: #7CFC00; margin: 8px 0; font-weight: bold; min-height: 20px; }
   .note { margin-top: 10px; font-size: 13px; color: #ccc; text-align: center; }
+  #viewer { display: none; position: fixed; inset: 0; width: 100vw; height: 100vh; background: #fff; z-index: 9999; margin: 0; padding: 0; border: 0; }
+  #viewer iframe { width: 100%; height: 100%; border: 0; background: #fff; display: block; }
+  #backBtn { position: fixed; top: 10px; right: 10px; z-index: 10000; background: #111; color: #ffd700; border: 1px solid #ffd700; padding: 9px 14px; border-radius: 20px; font-size: 14px; font-weight: bold; cursor: pointer; opacity: 0.92; }
   footer { text-align: center; padding: 14px; font-size: 14px; color: #ffd700; border-top: 1px solid #ffffff22; }
   .badge { display: inline-block; background: #25D366; color: #fff; padding: 4px 10px; border-radius: 20px; font-size: 12px; font-weight: bold; }
 </style>
@@ -100,21 +103,22 @@
     <div class="btns">
       <button class="run" onclick="runCode()">▶️ RUN — LIVE KARO</button>
       <button class="ghost" onclick="openFull()">🔗 FULL PAGE</button>
-      <button class="ghost" onclick="loadSample()">💡 SAMPLE</button>
+      <button class="ghost" onclick="loadSample(); runCode();">💡 SAMPLE</button>
       <button class="dark" onclick="copyCode()">📋 COPY</button>
       <button class="dark" onclick="clearCode()">🗑️ CLEAR</button>
     </div>
 
     <div class="status" id="status"></div>
-    <label>👀 Preview — poora page yahan real page jaisa live khulega:</label>
-    <div class="preview-wrap"><iframe id="preview" title="HTML Preview" sandbox="allow-scripts allow-same-origin allow-modals allow-forms allow-popups allow-downloads"></iframe></div>
-    <div class="btns">
-      <button class="run" onclick="openFull()">🔗 FULL PAGE — Real Page Jaisa Kholo</button>
-    </div>
-    <p class="note">Run dabate hi aapka HTML poora ka poora live ho jayega — bara code bhi, scripts aur style ke saath. Full Page se wo alag tab me bilkul real page ki tarah full screen khulega, koi box nahi.</p>
+    <p class="note">Run dabate hi aapka HTML poora ka poora FULL SCREEN live khul jayega — bilkul real page ki tarah, koi box, koi gold border nahi. Uske saare buttons, forms aur links bhi chalenge. Wapas aane ke liye upar right corner me Back dabayein.</p>
   </div>
 
   <footer>✨ ᴘᴏᴡᴇʀ ʙʏ ɴᴀᴠᴇᴇᴅ ᴍᴅ ᴍɪɴɪ ʙᴏᴛ ✨<br>📱 Contact: +92 318 2835581</footer>
+</div>
+
+<!-- FULL SCREEN VIEWER — yahan page bilkul real page jaisa khulta hai, koi box nahi -->
+<div id="viewer">
+  <button id="backBtn" onclick="closeViewer()">← Back to Runner</button>
+  <iframe id="fullview" title="Full Page" sandbox="allow-scripts allow-same-origin allow-modals allow-forms allow-popups allow-downloads allow-top-navigation-by-user-activation"></iframe>
 </div>
 
 <script>
@@ -132,17 +136,16 @@
   function runCode() {
     var code = getCode();
     if (!code.trim()) { alert('Pehle HTML code paste karein!'); return; }
-    var frame = document.getElementById('preview');
-    frame.onload = function () {
-      try {
-        var h = frame.contentDocument.documentElement.scrollHeight || frame.contentDocument.body.scrollHeight;
-        if (h && h > 650) { frame.style.height = Math.min(h, 8000) + 'px'; }
-      } catch (e) {}
-    };
-    frame.src = makeLiveUrl(code);
-    document.getElementById('status').textContent = '✅ LIVE — poora HTML chal raha hai (' + code.length + ' characters)';
+    var url = makeLiveUrl(code);
+    document.getElementById('fullview').src = url;
+    document.getElementById('viewer').style.display = 'block';
+    document.body.style.overflow = 'hidden';
+    document.getElementById('status').textContent = '✅ LIVE — poora HTML full screen chal raha hai (' + code.length + ' characters)';
     updateCount();
-    document.getElementById('preview').scrollIntoView({ behavior: 'smooth' });
+  }
+  function closeViewer() {
+    document.getElementById('viewer').style.display = 'none';
+    document.body.style.overflow = '';
   }
   function openFull() {
     var code = getCode();
@@ -153,7 +156,7 @@
   function loadSample() {
     document.getElementById('code').value =
       '<!DOCTYPE html>\n<html>\n<head><style>\nbody { font-family: Arial; text-align: center; background: #111; color: #fff; padding: 40px; }\nh1 { color: gold; }\nbutton { padding: 12px 24px; font-size: 18px; background: gold; border: none; border-radius: 10px; }\n</style></head>\n<body>\n<h1>👑 NAVEED XTECH 👑</h1>\n<p>Ye sample page hai — apna code yahan badal ke Run dabayein!</p>\n<button onclick="alert(\'Hello Naveed!\')">Click Me</button>\n</body>\n</html>';
-    runCode();
+    updateCount();
   }
   function copyCode() {
     var t = document.getElementById('code');
@@ -163,12 +166,14 @@
   }
   function clearCode() {
     document.getElementById('code').value = '';
-    document.getElementById('preview').src = 'about:blank';
+    document.getElementById('fullview').src = 'about:blank';
+    closeViewer();
     document.getElementById('status').textContent = '';
     updateCount();
   }
   updateCount();
   loadSample();
+  closeViewer();
 </script>
 </body>
 </html>
