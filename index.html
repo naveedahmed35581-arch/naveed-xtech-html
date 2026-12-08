@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>✨ NAVEED XTECH — HTML Runner ✨</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: linear-gradient(135deg, #0d0d1a 0%, #2a0a4a 40%, #6a0dad 70%, #0d0d1a 100%);
+    background-attachment: fixed;
+    color: #fff;
+    min-height: 100vh;
+    padding: 14px;
+  }
+  .card {
+    max-width: 980px;
+    margin: 0 auto;
+    background: rgba(10, 10, 25, 0.85);
+    border: 2px solid #ffd700;
+    border-radius: 20px;
+    box-shadow: 0 0 30px #ffd70066, 0 0 60px #6a0dad66;
+    overflow: hidden;
+  }
+  header {
+    text-align: center;
+    padding: 22px 14px 14px;
+    background: linear-gradient(90deg, #6a0dad, #ab47bc, #ffd700, #ab47bc, #6a0dad);
+    background-size: 200% 100%;
+    animation: shine 6s linear infinite;
+  }
+  @keyframes shine { 0% { background-position: 0% 0; } 100% { background-position: 200% 0; } }
+  header h1 {
+    font-size: 30px;
+    letter-spacing: 2px;
+    text-shadow: 0 0 14px #000, 0 2px 0 #00000055;
+  }
+  header p { margin-top: 6px; font-size: 14px; opacity: 0.95; }
+  .body { padding: 16px; }
+  label { display: block; font-weight: bold; color: #ffd700; margin: 6px 0 8px; font-size: 15px; }
+  textarea {
+    width: 100%;
+    height: 220px;
+    background: #0e0e1e;
+    color: #d6ffd6;
+    border: 2px solid #6a0dad;
+    border-radius: 12px;
+    padding: 12px;
+    font-family: Consolas, monospace;
+    font-size: 14px;
+    resize: vertical;
+    outline: none;
+  }
+  textarea:focus { border-color: #ffd700; box-shadow: 0 0 12px #ffd70088; }
+  .btns { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0; }
+  button {
+    flex: 1 1 140px;
+    padding: 13px 10px;
+    font-size: 16px;
+    font-weight: bold;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    color: #fff;
+  }
+  .run { background: linear-gradient(90deg, #ffd700, #ff9d00); color: #222; font-size: 18px; box-shadow: 0 0 16px #ffd700aa; }
+  .run:active { transform: scale(0.97); }
+  .ghost { background: linear-gradient(90deg, #6a0dad, #ab47bc); }
+  .dark { background: #22223a; border: 1px solid #555; }
+  iframe {
+    width: 100%;
+    height: 480px;
+    background: #fff;
+    border: 2px solid #ffd700;
+    border-radius: 12px;
+  }
+  .note { margin-top: 10px; font-size: 13px; color: #ccc; text-align: center; }
+  footer { text-align: center; padding: 14px; font-size: 14px; color: #ffd700; border-top: 1px solid #ffffff22; }
+  .badge { display: inline-block; background: #25D366; color: #fff; padding: 4px 10px; border-radius: 20px; font-size: 12px; font-weight: bold; }
+</style>
+</head>
+<body>
+<div class="card">
+  <header>
+    <h1>👑 ✨ NAVEED XTECH ✨ 👑</h1>
+    <p>🌐 HTML Runner &nbsp;•&nbsp; Paste HTML &nbsp;•&nbsp; Tap Run &nbsp;•&nbsp; Full Page Open</p>
+    <span class="badge">✅ VIP STYLISH</span>
+  </header>
+
+  <div class="body">
+    <label for="code">📝 Apna HTML code yahan paste karein:</label>
+    <textarea id="code" placeholder="&lt;h1&gt;Hello Naveed!&lt;/h1&gt;&#10;&lt;p style=&quot;color:red&quot;&gt;Ye mera page hai&lt;/p&gt;"></textarea>
+
+    <div class="btns">
+      <button class="run" onclick="runCode()">▶️ RUN</button>
+      <button class="ghost" onclick="openFull()">🔗 FULL PAGE</button>
+      <button class="ghost" onclick="loadSample()">💡 SAMPLE</button>
+      <button class="dark" onclick="copyCode()">📋 COPY</button>
+      <button class="dark" onclick="clearCode()">🗑️ CLEAR</button>
+    </div>
+
+    <label>👀 Preview — poora page yahan khulega:</label>
+    <iframe id="preview" title="HTML Preview" sandbox="allow-scripts allow-modals allow-forms allow-popups"></iframe>
+    <p class="note">Run dabate hi aapka HTML neeche preview me poora khul jayega. Full Page se wo alag tab me khulega.</p>
+  </div>
+
+  <footer>✨ ᴘᴏᴡᴇʀ ʙʏ ɴᴀᴠᴇᴇᴅ ᴍᴅ ᴍɪɴɪ ʙᴏᴛ ✨<br>📱 Contact: +92 318 2835581</footer>
+</div>
+
+<script>
+  function getCode() { return document.getElementById('code').value; }
+  function runCode() {
+    var code = getCode();
+    if (!code.trim()) { alert('Pehle HTML code paste karein!'); return; }
+    document.getElementById('preview').srcdoc = code;
+    document.getElementById('preview').scrollIntoView({ behavior: 'smooth' });
+  }
+  function openFull() {
+    var code = getCode();
+    if (!code.trim()) { alert('Pehle HTML code paste karein!'); return; }
+    var blob = new Blob([code], { type: 'text/html' });
+    var url = URL.createObjectURL(blob);
+    window.open(url, '_blank');
+  }
+  function loadSample() {
+    document.getElementById('code').value =
+      '<!DOCTYPE html>\n<html>\n<head><style>\nbody { font-family: Arial; text-align: center; background: #111; color: #fff; padding: 40px; }\nh1 { color: gold; }\nbutton { padding: 12px 24px; font-size: 18px; background: gold; border: none; border-radius: 10px; }\n</style></head>\n<body>\n<h1>👑 NAVEED XTECH 👑</h1>\n<p>Ye sample page hai — apna code yahan badal ke Run dabayein!</p>\n<button onclick="alert(\'Hello Naveed!\')">Click Me</button>\n</body>\n</html>';
+    runCode();
+  }
+  function copyCode() {
+    var t = document.getElementById('code');
+    t.select();
+    document.execCommand('copy');
+    alert('Code copy ho gaya!');
+  }
+  function clearCode() {
+    document.getElementById('code').value = '';
+    document.getElementById('preview').srcdoc = '';
+  }
+  loadSample();
+</script>
+</body>
+</html>
